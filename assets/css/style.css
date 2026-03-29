@@ -1,0 +1,530 @@
+/**
+ * SGT - Sistema de Gestión de Tarifas
+ * Estilos principales - Filosofía: Profundidad sin bordes
+ * Inspirado en Stripe Dashboard / IBM Carbon
+ */
+
+:root {
+    --bg: #f8fafc;
+    --card-bg: #ffffff;
+    --primary: #0f172a;
+    --accent: #3b82f6;
+    --accent-hover: #2563eb;
+    --text: #334155;
+    --text-muted: #94a3b8;
+    --shadow-sm: 0 1px 2px rgba(0,0,0,.05);
+    --shadow: 0 0 0 1px rgba(0,0,0,.05), 0 2px 4px rgba(0,0,0,.05), 0 12px 24px rgba(0,0,0,.05);
+    --shadow-lg: 0 0 0 1px rgba(0,0,0,.05), 0 4px 8px rgba(0,0,0,.08), 0 24px 48px rgba(0,0,0,.1);
+    
+    /* RGB Tokens */
+    --primary-rgb: 15, 23, 42;
+    --success-rgb: 16, 185, 129;
+    --info-rgb: 6, 182, 212;
+    --warning-rgb: 245, 158, 11;
+    --danger-rgb: 239, 68, 68;
+}
+
+[data-bs-theme="dark"] {
+    --bg: #0b1f35;
+    --card-bg: #112a45;
+    --text: #f9fafb;
+    --text-muted: #9ca3af;
+    --shadow: 0 0 0 1px rgba(255,255,255,0.05), 0 2px 4px rgba(0,0,0,0.5);
+    --shadow-lg: 0 0 0 1px rgba(255,255,255,0.05), 0 4px 8px rgba(0,0,0,0.6);
+}
+
+[data-bs-theme="dark"] .form-control, 
+[data-bs-theme="dark"] .form-select {
+    background-color: rgba(255,255,255,0.03);
+    border-color: rgba(255,255,255,0.1);
+    color: var(--text);
+}
+
+[data-bs-theme="dark"] .table thead th { border-bottom-color: rgba(255,255,255,0.1); }
+[data-bs-theme="dark"] .table tbody td { border-bottom-color: rgba(255,255,255,0.05); }
+[data-bs-theme="dark"] .table-hover tbody tr:hover { background-color: rgba(255,255,255,0.02); }
+
+[data-bs-theme="dark"] .btn-outline-primary,
+[data-bs-theme="dark"] .btn-outline-danger {
+    border-color: rgba(255,255,255,0.1);
+}
+
+[data-bs-theme="dark"] .card {
+    background: var(--card-bg);
+}
+
+/* Base */
+body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-size: 0.9rem;
+}
+
+/* Cards sin bordes, con sombras */
+.card {
+    border: none !important;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    background: var(--card-bg);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.card:hover {
+    box-shadow: var(--shadow-lg);
+}
+
+/* Tablas limpias */
+.table {
+    font-size: 0.875rem;
+}
+
+.table thead th {
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    border-bottom: 1px solid #f1f5f9;
+    padding: 12px 16px;
+}
+
+.table tbody td {
+    padding: 12px 16px;
+    border-bottom: 1px solid #f8fafc;
+    vertical-align: middle;
+}
+
+.table-hover tbody tr:hover {
+    background-color: #f8fafc;
+}
+
+/* Form controls */
+.form-control, .form-select {
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 0.875rem;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+/* Botones */
+.btn {
+    border-radius: 8px;
+    font-weight: 500;
+    font-size: 0.875rem;
+    padding: 8px 16px;
+    transition: all 0.15s ease;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+}
+
+.btn-outline-primary {
+    border-color: #e2e8f0;
+    color: var(--text);
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: white;
+}
+
+.btn-outline-danger {
+    border-color: #e2e8f0;
+    color: #ef4444;
+}
+
+.btn-outline-danger:hover {
+    background-color: #ef4444;
+    border-color: #ef4444;
+    color: white;
+}
+
+/* Navbar */
+.navbar {
+    box-shadow: var(--shadow-sm);
+}
+
+.navbar .nav-link {
+    font-weight: 500;
+    font-size: 0.875rem;
+    padding: 8px 14px !important;
+    border-radius: 6px;
+    margin: 0 2px;
+    transition: background-color 0.15s ease;
+}
+
+.navbar .nav-link:hover {
+    background-color: rgba(255,255,255,0.1);
+}
+
+/* Badge */
+.badge {
+    font-weight: 500;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+}
+
+/* Modales CSS Modernos y Animados */
+.modal-content {
+    border: none;
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.15) !important;
+    overflow: hidden;
+}
+
+.modal-header {
+    border-bottom: 1px solid rgba(0,0,0,0.05) !important;
+    padding: 1.25rem 1.5rem;
+}
+
+.modal-footer {
+    border-top: 1px solid rgba(0,0,0,0.05) !important;
+    padding: 1.25rem 1.5rem;
+    background-color: rgba(0,0,0,0.02);
+}
+
+.modal-body {
+    padding: 1.5rem;
+}
+
+/* Animación estilo Zoom-in tipo Apple/SweetAlert2 */
+.modal.fade .modal-dialog {
+    transform: scale(0.9);
+    opacity: 0;
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease-out;
+}
+
+.modal.show .modal-dialog {
+    transform: scale(1);
+    opacity: 1;
+}
+
+/* Backdrop con blur (efecto glassmorphism) */
+.modal-backdrop {
+    background-color: rgba(15, 23, 42, 0.7) !important;
+}
+.modal-backdrop.show {
+    opacity: 1 !important;
+    backdrop-filter: blur(4px);
+}
+
+/* Alertas */
+.alert {
+    border: none;
+    border-radius: 8px;
+    font-size: 0.875rem;
+}
+
+/* Scrollbar personalizado */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* Animación sutil para filas de tabla */
+.fila-tarifa {
+    transition: background-color 0.2s ease;
+}
+
+.fila-tarifa:hover {
+    background-color: #f0f9ff !important;
+}
+
+/* Precio destacado */
+.precio-calculado {
+    font-weight: 600;
+    color: var(--accent);
+}
+
+/* =========================================
+   DARK MODE OVERRIDES
+   ========================================= */
+[data-bs-theme="dark"] {
+    --bg: #0f172a;
+    --card-bg: #1e293b;
+    --primary: #60a5fa;
+    --accent: #3b82f6;
+    --text: #f8fafc;
+    --text-muted: #94a3b8;
+    
+    /* Dark Mode RGB Tokens */
+    --primary-rgb: 96, 165, 250;
+    --bg-dark: #0f172a;
+}
+
+[data-bs-theme="dark"] body {
+    background-color: var(--bg);
+}
+
+[data-bs-theme="dark"] .table { color: var(--text); }
+[data-bs-theme="dark"] .table th { color: #cbd5e1 !important; border-bottom-color: #334155 !important; }
+[data-bs-theme="dark"] .table td { border-bottom-color: #1e293b; }
+[data-bs-theme="dark"] .table-hover tbody tr:hover { background-color: #334155 !important; }
+
+/* FIX FOR LIGHT/INLINE BACKGROUNDS IN HEADERS */
+[data-bs-theme="dark"] .table-light,
+[data-bs-theme="dark"] .table-light th,
+[data-bs-theme="dark"] .table thead tr[style*="background-color"] {
+    background-color: #0f172a !important;
+}
+[data-bs-theme="dark"] .table thead th {
+    background-color: transparent !important;
+}
+
+[data-bs-theme="dark"] .form-control, 
+[data-bs-theme="dark"] .form-select {
+    background-color: #0f172a;
+    border-color: #334155;
+    color: var(--text);
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.2);
+}
+[data-bs-theme="dark"] .form-control:focus, 
+[data-bs-theme="dark"] .form-select:focus {
+    background-color: #0f172a;
+    border-color: var(--accent);
+    color: var(--text);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25);
+}
+
+[data-bs-theme="dark"] .fila-tarifa:hover {
+    background-color: rgba(59, 130, 246, 0.1) !important;
+}
+
+[data-bs-theme="dark"] .input-group-text {
+    background-color: #334155;
+    border-color: #334155;
+    color: var(--text);
+}
+
+[data-bs-theme="dark"] .card-header {
+    border-color: #334155 !important;
+}
+
+[data-bs-theme="dark"] .modal-content {
+    background-color: #1e293b;
+    border: 1px solid rgba(255,255,255,0.05);
+    box-shadow: 0 10px 40px rgba(0,0,0,0.5) !important;
+}
+
+[data-bs-theme="dark"] .modal-header,
+[data-bs-theme="dark"] .modal-footer {
+    border-color: rgba(255,255,255,0.05) !important;
+}
+
+[data-bs-theme="dark"] .modal-footer {
+    background-color: rgba(0,0,0,0.15);
+}
+
+[data-bs-theme="dark"] .modal-header.bg-light { background-color: #0f172a !important; border-bottom: none !important; }
+
+[data-bs-theme="dark"] .navbar {
+    background-color: #0f172a !important;
+    border-bottom: 1px solid #1e293b;
+}
+
+[data-bs-theme="dark"] .alert-info { background-color: #1e3a8a; color: #bfdbfe; border: 1px solid #1e40af; }
+[data-bs-theme="dark"] .bg-white { background-color: #1e293b !important; }
+
+/* FIXES FOR CONTRAST */
+.hint-box {
+    background-color: #f0f9ff;
+    color: var(--text);
+}
+.auth-bg {
+    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+}
+
+[data-bs-theme="dark"] .hint-box {
+    background-color: rgba(59, 130, 246, 0.1);
+    color: #93c5fd;
+}
+[data-bs-theme="dark"] .auth-bg {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+}
+
+/* =========================================
+   SELECT2 DARK MODE FIXES
+   ========================================= */
+[data-bs-theme="dark"] .select2-container--bootstrap-5 .select2-selection {
+    background-color: #0f172a !important;
+    border-color: #334155 !important;
+    color: var(--text) !important;
+}
+
+[data-bs-theme="dark"] .select2-container--bootstrap-5 .select2-selection__rendered {
+    color: var(--text) !important;
+}
+
+[data-bs-theme="dark"] .select2-container--bootstrap-5 .select2-dropdown {
+    background-color: #1e293b !important;
+    border-color: #334155 !important;
+}
+
+[data-bs-theme="dark"] .select2-search--dropdown .select2-search__field {
+    background-color: #0f172a !important;
+    color: var(--text) !important;
+    border: 1px solid #334155 !important;
+}
+
+[data-bs-theme="dark"] .select2-container--bootstrap-5 .select2-results__option {
+    color: var(--text);
+}
+
+[data-bs-theme="dark"] .select2-container--bootstrap-5 .select2-results__option[aria-selected="true"] {
+    background-color: #334155 !important;
+    color: #f8fafc !important;
+}
+
+[data-bs-theme="dark"] .select2-container--bootstrap-5 .select2-results__option--highlighted,
+[data-bs-theme="dark"] .select2-container--bootstrap-5 .select2-results__option:hover {
+    background-color: rgba(59, 130, 246, 0.2) !important;
+    color: #f8fafc !important;
+}
+
+[data-bs-theme="dark"] .select2-container--bootstrap-5 .select2-selection--multiple .select2-selection__choice {
+    background-color: #334155 !important;
+    border-color: #475569 !important;
+    color: #f8fafc !important;
+}
+
+[data-bs-theme="dark"] .select2-container--bootstrap-5 .select2-selection--multiple .select2-selection__choice__remove {
+    color: #94a3b8 !important;
+}
+
+[data-bs-theme="dark"] .select2-container--bootstrap-5 .select2-selection--multiple .select2-selection__choice__remove:hover {
+    color: #f8fafc !important;
+    background-color: #ef4444 !important;
+}
+
+[data-bs-theme="dark"] .select2-container--bootstrap-5.select2-container--focus .select2-selection,
+[data-bs-theme="dark"] .select2-container--bootstrap-5.select2-container--open .select2-selection {
+    box-shadow: 0 0 0 0.25rem rgba(59, 130, 246, 0.25) !important;
+    border-color: #3b82f6 !important;
+}
+
+/* =========================================
+   SWEETALERT2 DARK MODE FIXES
+   ========================================= */
+[data-bs-theme="dark"] .swal2-popup {
+    background-color: #1e293b !important;
+    color: #f8fafc !important;
+}
+
+[data-bs-theme="dark"] .swal2-title,
+[data-bs-theme="dark"] .swal2-html-container,
+[data-bs-theme="dark"] .swal2-content {
+    color: #f8fafc !important;
+}
+
+/* =========================================
+   MÓDULO DE IMPRESIÓN (PDF / PRINT)
+   ========================================= */
+@media print {
+    :root, body, html {
+        background-color: white !important;
+        color: black !important;
+    }
+    * {
+        color: black !important; /* Fuerza a todos los elementos a ser negros, matando el tema oscuro al imprimir */
+        text-shadow: none !important;
+    }
+    
+    /* Matar absolutamente cualquier fuga del Modo Oscuro en fondos */
+    table, .table, tbody, tr, td, th, .card, .container-fluid, .card-body {
+        background-color: white !important;
+        background: white !important;
+    }
+
+    /* Solución crítica para permitir que tablas largas rompan en múltiples páginas de PDF */
+    body, html, .card, .container-fluid, .card-body, .table-responsive, #contenedor-tabla-principal, .col-12, .row {
+        height: auto !important;
+        overflow: visible !important;
+        min-height: auto !important;
+        display: block !important;
+    }
+
+    .hide-on-print, nav, #btnThemeToggle, .hint-box, .btn, #tarjetas-estadisticas {
+        display: none !important;
+    }
+    .card-header {
+        border-bottom: 2px solid #000 !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+    .container-fluid { max-width: 100% !important; padding: 0 !important; }
+}
+
+/* Animaciones Chatbot */
+@keyframes scaleIn {
+    from { opacity: 0; transform: scale(0.9) translateY(20px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+#torcoroma-bot-btn:hover {
+    transform: scale(1.1) rotate(5deg);
+}
+
+#chat-messages::-webkit-scrollbar {
+    width: 5px;
+}
+#chat-messages::-webkit-scrollbar-track {
+    background: transparent;
+}
+#chat-messages::-webkit-scrollbar-thumb {
+    background: rgba(0,0,0,0.1);
+    border-radius: 10px;
+}
+
+[data-bs-theme="dark"] #chat-messages::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,0.1);
+}
+
+[data-bs-theme="dark"] .swal2-input,
+[data-bs-theme="dark"] .swal2-textarea,
+[data-bs-theme="dark"] .swal2-select {
+    background-color: #0f172a !important;
+    color: #f8fafc !important;
+    border-color: #334155 !important;
+}
+
+[data-bs-theme="dark"] .swal2-input:focus,
+[data-bs-theme="dark"] .swal2-textarea:focus {
+    border-color: #3b82f6 !important;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25) !important;
+}
+
+[data-bs-theme="dark"] .swal2-validation-message {
+    background-color: #0f172a !important;
+    color: #ef4444 !important;
+}
+
+[data-bs-theme="dark"] .swal2-close {
+    color: #cbd5e1 !important;
+}
+
+[data-bs-theme="dark"] .swal2-close:hover {
+    color: #f8fafc !important;
+}
